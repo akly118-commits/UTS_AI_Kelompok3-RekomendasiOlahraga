@@ -1,0 +1,44 @@
+{
+  "gejala": {
+    "G01": "Waktu luangmu 15 menit atau kurang?",
+    "G02": "Waktu luangmu antara 16 dan 45 menit?",
+    "G03": "Waktu luangmu lebih dari 45 menit?",
+    "G04": "Kamu tidak punya alat olahraga sama sekali?",
+    "G05": "Kamu punya tali skipping (lompat tali)?",
+    "G06": "Kamu punya sepeda?",
+    "G07": "Kamu punya dumbbell?",
+    "G08": "Ada lapangan atau ruang terbuka di dekatmu?",
+    "G09": "Kamu ingin olahraga yang santai (intensitas ringan)?"
+  },
+  "kesimpulan_antara": {
+    "K1": "Waktu singkat",
+    "K2": "Waktu sedang",
+    "K3": "Waktu panjang",
+    "K4": "Bisa berolahraga di luar ruangan",
+    "K5": "Intensitas ringan"
+  },
+  "rekomendasi": {
+    "M1": "Peregangan dan senam ringan di tempat",
+    "M2": "Latihan beban tubuh (squat, push-up, plank)",
+    "M3": "Lompat tali",
+    "M4": "Bersepeda",
+    "M5": "Jogging atau lari",
+    "M6": "Latihan beban dengan dumbbell",
+    "M7": "Jalan santai"
+  },
+  "aturan": [
+    {"id": "R01", "jika": ["G01"], "maka": "K1", "sumber": "kategori waktu ditetapkan kelompok"},
+    {"id": "R02", "jika": ["G02"], "maka": "K2", "sumber": "kategori waktu ditetapkan kelompok"},
+    {"id": "R03", "jika": ["G03"], "maka": "K3", "sumber": "kategori waktu ditetapkan kelompok"},
+    {"id": "R04", "jika": ["G08"], "maka": "K4", "sumber": "kategori tempat ditetapkan kelompok"},
+    {"id": "R05", "jika": ["G09"], "maka": "K5", "sumber": "WHO 2020 (sumber 2, 3)"},
+    {"id": "R06", "jika": ["K1", "G04"], "maka": "M1", "sumber": "sumber 1, 2, 3"},
+    {"id": "R07", "jika": ["K2", "G04"], "maka": "M2", "sumber": "sumber 2, 3"},
+    {"id": "R08", "jika": ["K2", "G05"], "maka": "M3", "sumber": "sumber 4, 5"},
+    {"id": "R09", "jika": ["K3", "G06"], "maka": "M4", "sumber": "sumber 2, 3"},
+    {"id": "R10", "jika": ["K3", "K4"], "maka": "M5", "sumber": "sumber 2, 3"},
+    {"id": "R11", "jika": ["K2", "G07"], "maka": "M6", "sumber": "sumber 2, 3"},
+    {"id": "R12", "jika": ["K5", "K4"], "maka": "M7", "sumber": "sumber 2, 3"},
+    {"id": "R13", "jika": ["K5", "G04"], "maka": "M1", "sumber": "sumber 1, 2, 3"}
+  ]
+}
